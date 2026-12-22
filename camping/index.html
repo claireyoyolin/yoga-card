@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>南庄松林露營準備</title>
+<meta name="claude:search" content="兩戶人家一起準備一次露營的共用清單網站。可以勾選準備物品、食材，標記負責人，記錄待確認事項的決定，記帳並計算兩家分攤，也有行程時間軸和慶生布置清單。深松綠色頁首配帳篷與松樹插圖，手機大字好點。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f6f1,#0d1812);--card:light-dark(#ffffff,#15251c);--ink:light-dark(#14231a,#e9efe9);--mute:light-dark(#5b6b60,#a5b4a9);
+--pine:light-dark(#1d4a32,#12301f);--pine2:light-dark(#2f6b49,#2a5c3f);--line:light-dark(#e2e4dc,#26392d);--fire:#ff6b1a;--fireink:light-dark(#b8460a,#ff9a5c);--ok:light-dark(#2f7d4f,#6fcf97);--soft:light-dark(#eef3ee,#1b2e22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+.scroll{overflow-x:auto}
+header{background:var(--pine);color:#fff;position:relative;overflow:hidden}
+header .in{max-width:1000px;margin:auto;padding:22px 16px 18px;position:relative;z-index:1;display:grid;gap:10px}
+header svg.art{position:absolute;inset:auto 0 0 0;width:100%;height:100%;z-index:0;opacity:.95}
+h1{font-size:clamp(30px,7vw,48px);line-height:1.05;margin:0;font-weight:900}
+.sub{font-size:17px;opacity:.92;margin:0}
+.count{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.count b{font-size:clamp(40px,10vw,64px);line-height:1;font-weight:900;color:#ffd2b3}
+.me{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:16px}
+.me select{background:#ffffff1f;border:1px solid #ffffff55;border-radius:10px;padding:8px 10px;color:#fff;min-height:44px}
+.me select option{color:#14231a}
+.sync{font-size:14px;padding:4px 10px;border-radius:99px;background:#ffffff22}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;max-width:1000px;margin:auto;padding:8px 12px}
+nav a{flex:none;text-decoration:none;color:var(--ink);padding:9px 14px;border-radius:12px;font-weight:700;font-size:16px;min-height:44px;display:flex;align-items:center;gap:6px}
+nav a.on{background:var(--pine2);color:#fff}
+nav a small{font-weight:500;font-size:13px;opacity:.8}
+main{max-width:1000px;margin:auto;padding:16px 16px 120px;display:grid;gap:18px}
+.demo{background:light-dark(#fff1e6,#2a1a0e);border:1px solid light-dark(#ffc9a3,#5a3416);color:var(--ink);border-radius:14px;padding:12px 14px;font-size:15px}
+h2{font-size:24px;margin:6px 0 0;line-height:1.2}
+.grp{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.gh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;background:var(--soft)}
+.gh h3{margin:0;font-size:18px;line-height:1.3}
+.gh .n{font-size:14px;color:var(--mute);flex:none}
+.gnote{padding:8px 14px 0;font-size:14px;color:var(--mute)}
+ul{list-style:none;margin:0;padding:4px 0}
+li{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border-top:1px solid var(--line)}
+li:first-child{border-top:0}
+.ck{flex:none;width:30px;height:30px;border-radius:9px;border:2px solid var(--pine2);background:transparent;display:grid;place-items:center;cursor:pointer;margin-top:1px;padding:0}
+.ck.on{background:var(--ok);border-color:var(--ok)}
+.ck.on::after{content:"";width:9px;height:15px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-2px)}
+.body{flex:1;cursor:pointer;background:none;border:0;text-align:start;padding:0;display:grid;gap:2px}
+.t{font-weight:500}
+li.done .t{color:var(--mute);text-decoration:line-through}
+li.decided .t{text-decoration:none}
+.meta{font-size:14px;color:var(--mute);display:flex;gap:6px 10px;flex-wrap:wrap}
+.who{display:inline-block;font-size:13px;font-weight:700;padding:1px 8px;border-radius:99px;background:light-dark(#e3efe7,#21402e);color:var(--ink)}
+.who.none{background:light-dark(#fde7d8,#3d2412);color:var(--fireink)}
+.ans{font-size:15px;color:var(--ok);font-weight:700}
+.amt{flex:none;font-weight:700;font-variant-numeric:tabular-nums}
+.add{display:block;width:100%;border:0;border-top:1px dashed var(--line);background:none;padding:12px 14px;text-align:start;color:var(--pine2);font-weight:700;cursor:pointer;min-height:44px}
+:root[data-theme=dark] .add,.add{color:light-dark(#2f6b49,#8fd3a8)}
+.empty{padding:12px 14px;color:var(--mute);font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.card h3{margin:0 0 6px;font-size:18px}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0}
+.facts dt{color:var(--mute)}.facts dd{margin:0;font-weight:500}
+.bars{display:grid;gap:10px}
+.bar{display:grid;gap:4px}
+.bar .lbl{display:flex;justify-content:space-between;font-size:15px}
+.track{height:12px;border-radius:99px;background:var(--soft);overflow:hidden}
+.fill{height:100%;background:var(--ok);border-radius:99px}
+.fill.warm{background:var(--fire)}
+.role{display:grid;gap:2px;padding:10px 0;border-top:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-bottom:0;text-align:start;width:100%}
+.role:first-of-type{border-top:0}
+.role b{font-size:17px}.role span{font-size:15px;color:var(--mute)}
+.tl li .time{flex:none;width:52px;font-weight:700;color:var(--fireink)}
+.rule{font-size:16px;margin:0;padding:12px 14px;border-left:4px solid var(--fire);background:var(--card);border-radius:0 12px 12px 0}
+.split{display:flex;gap:6px;flex-wrap:wrap}
+.split button{border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:12px;min-height:44px;cursor:pointer;font-weight:700}
+.split button.on{background:var(--pine2);color:#fff;border-color:var(--pine2)}
+.big{font-size:32px;font-weight:900;line-height:1.1}
+.settle{font-size:18px;font-weight:700;color:var(--fireink)}
+.fab{position:fixed;right:16px;bottom:16px;z-index:6;background:var(--fire);color:#fff;border:0;border-radius:99px;padding:14px 20px;font-weight:900;font-size:17px;box-shadow:0 6px 18px #0004;cursor:pointer;min-height:52px}
+#sheet{position:fixed;inset:0;z-index:20;background:#0008;display:flex;align-items:flex-end;justify-content:center}
+#sheet[hidden]{display:none}
+#sheet form{background:var(--card);width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));display:grid;gap:12px;max-height:92vh;overflow:auto}
+#sheet h3{margin:0;font-size:20px}
+label{display:grid;gap:4px;font-size:15px;color:var(--mute)}
+input,select,textarea{font-size:17px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);min-height:46px;width:100%}
+textarea{min-height:80px;resize:vertical}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.btns button{border:0;border-radius:12px;padding:12px 18px;font-weight:700;cursor:pointer;min-height:48px}
+.pri{background:var(--pine2);color:#fff}.sec{background:var(--soft)}.del{background:none;color:#c0392b;margin-inline-end:auto}
+:focus-visible{outline:3px solid var(--fire);outline-offset:2px}
+.last{font-size:13px;color:var(--mute)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:4px}
+.kpi span{font-size:14px;color:var(--mute)}.kpi b{font-size:28px;line-height:1.1;font-weight:900}
+.kpi:first-child{background:var(--pine);color:#fff;border-color:var(--pine)}.kpi:first-child span{color:#ffd2b3}
+.arow{display:flex;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);min-height:56px}
+.arow:first-child{border-top:0}.an{flex:1;display:grid}.ap{flex:none;font-weight:700;font-variant-numeric:tabular-nums}
+.lt{flex:none;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;padding:3px 10px;border-radius:99px;min-width:5.6em}
+.lt::before{content:"";width:10px;height:10px;border-radius:50%;background:currentColor}
+.l-ok{color:light-dark(#1f7a45,#7ddba0);background:light-dark(#e2f4e8,#173826)}
+.l-warn{color:light-dark(#8a5a00,#ffcf6b);background:light-dark(#fff2cc,#3a2e10)}
+.l-risk{color:light-dark(#b3261e,#ff8a80);background:light-dark(#fde2e0,#3d1815)}
+.l-none{color:light-dark(#5f6b63,#a5b4a9);background:light-dark(#eceeea,#223127)}
+.who.area{background:light-dark(#e8eef7,#1e2a3a)}
+.filters{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:end;padding:12px 14px;border-bottom:1px solid var(--line)}
+.filters label{min-width:160px}
+.rules summary{cursor:pointer;font-weight:700;min-height:32px}
+.rl li{border:0;padding:6px 0;align-items:center}
+@media(prefers-reduced-motion:no-preference){.fill{transition:width .4s}}
+</style>
+</head>
+<body>
+<header>
+<svg class="art" viewBox="0 0 1000 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<path d="M0 200 L120 120 L230 190 L380 90 L520 185 L660 110 L800 190 L920 130 L1000 170 V260 H0Z" fill="#163a27"/>
+<g fill="#0f2c1c">
+<path d="M640 260 L690 120 L740 260Z"/><path d="M660 180 L690 95 L720 180Z"/>
+<path d="M740 260 L800 90 L860 260Z"/><path d="M765 170 L800 65 L835 170Z"/>
+<path d="M860 260 L905 140 L950 260Z"/><path d="M900 260 L960 100 L1020 260Z"/>
+<path d="M560 260 L595 160 L630 260Z"/>
+</g>
+<path d="M600 60 Q720 95 840 55 T1000 70" fill="none" stroke="#ffd2b3" stroke-width="1.5" opacity=".6"/>
+<g fill="#ffcf6b"><circle cx="630" cy="70" r="4"/><circle cx="690" cy="80" r="4"/><circle cx="750" cy="77" r="4"/><circle cx="810" cy="63" r="4"/><circle cx="870" cy="58" r="4"/><circle cx="930" cy="66" r="4"/></g>
+<path d="M700 260 L760 200 L820 260Z" fill="#ff6b1a"/><path d="M760 200 L760 260" stroke="#7a2c00" stroke-width="3"/>
+<path d="M820 260 L865 215 L910 260Z" fill="#f4e3c3"/><path d="M865 215 L865 260" stroke="#8a7550" stroke-width="3"/>
+<rect x="0" y="250" width="1000" height="10" fill="#0b2216"/>
+</svg>
+<div class="in">
+<p class="sub">苗栗南庄 蘿菈松靜｜松林A區 2帳包區</p>
+<h1>雷雷家 × 米夏家<br>松林露營準備</h1>
+<div class="count"><span>2027/3/27（六）–3/28（日），還有</span><b id="days">–</b><span>天</span></div>
+<div class="me"><label for="me" style="color:#fff;display:inline">我是</label>
+<select id="me"></select><span class="sync" id="sync">示範模式</span></div>
+</div>
+</header>
+<nav><div class="scroll" id="tabs"></div></nav>
+<main id="view"><p>載入中…</p></main>
+<button class="fab" id="fab" type="button">＋ 新增</button>
+<div id="sheet" hidden><form id="f" autocomplete="off"></form></div>
+
+<script>
+// 兩家同步：把 Firebase 設定貼在這裡（留空 = 示範模式，只存在這台裝置）
+window.FIREBASE_CONFIG = null;
+window.TRIP_ID = "nanzhuang-20270327";
+</script>
+<script>
+{
+const PEOPLE=["米夏","馬大大","老雷","柚柚阿姨","小雷"];
+const WHO=["未分配",...PEOPLE,"米夏家","雷雷家","全員"];
+const HOUSES={"米夏家":2,"雷雷家":3};
+const TABS=[["home","儀表板"],["plan","行程分工"],["gear","裝備清單"],["food","食材"],["todo","待確認"],["money","費用"],["party","小雷慶生"]];
+const SECS={
+ gear:{name:"裝備清單",groups:[["rent","雷雷家租借",""],["ask","租借要問清楚是否包含",""],["lei","雷雷家從家帶",""],["kid","小雷專屬",""],["share","共用裝備（只帶一份，馬大大盤點）",""],["mi","米夏家帶",""]],note:"先不用買：天幕、焚火台、大型桌椅。"},
+ food:{name:"食材",groups:[["lunch","3/27 午餐｜輕食不開火",""],["tea","下午茶",""],["dinner","晚餐｜火鍋/壽喜燒一鍋到底",""],["bf","3/28 早餐｜一盤搞定",""],["etc","調味、飲料、其他",""]],note:"原則：在家備料、營地加熱、越後面越簡單。晚餐和早餐的品項是起頭用的建議，米夏定菜單後直接改。"},
+ todo:{name:"待確認",groups:[["trip","行程交通",""],["camp","營區與租借",""],["meal","餐食",""],["cost","費用",""],["bday","小雷慶生",""],["other","下雨與取消",""]],note:"打勾 = 已決定，點項目可以寫下決定的內容。"},
+ party:{name:"小雷慶生",groups:[["deco","布置（柚柚阿姨主責）",""],["cake","蛋糕與小物",""]],note:"蛋糕改買常溫 cupcake，好保存不用冰。時間、驚喜、主題色在「待確認」。"},
+ prep:{name:"出發前",groups:[["prep","出發前",""]]},
+ sched:{name:"行程",groups:[["d1","3/27（六）",""],["d2","3/28（日）",""]],nocheck:1},
+ role:{name:"分工",groups:[["role","分工",""]],nocheck:1},
+ money:{name:"費用",groups:[["cost","支出",""]]}
+};
+let n=0;const S=(sec,grp,text,who="未分配",x={})=>({id:"s"+(++n),sec,grp,text,who,done:false,note:"",ord:n,...x});
+const SEED=[
+ S("role","role","米夏｜主廚","米夏",{note:"菜單、晚餐、早餐、開食材單"}),
+ S("role","role","馬大大｜裝備＋咖啡師","馬大大",{note:"租借確認、搭收帳、咖啡、燈串電源"}),
+ S("role","role","老雷｜第二主廚","老雷",{note:"備料烹調副手"}),
+ S("role","role","柚柚阿姨｜機動組","柚柚阿姨",{note:"採買記帳、洗碗、顧小雷、慶生布置"}),
+ S("role","role","小雷｜小隊長","小雷",{note:"擺餐具、擦桌、垃圾分類、收帳檢查"}),
+ S("sched","d1","移動到營地、報到安頓","全員",{t:"上午"}),
+ S("sched","d1","午餐 輕食不開火：飯糰/三明治＋水果","全員",{t:"中午"}),
+ S("sched","d1","下午茶：馬大大咖啡＋甜點擺盤","馬大大",{t:"下午"}),
+ S("sched","d1","晚餐：火鍋/壽喜燒一鍋到底","米夏",{t:"晚上"}),
+ S("sched","d2","早餐一盤搞定","米夏",{t:"早上"}),
+ S("sched","d2","收帳，小雷負責收帳檢查","全員",{t:"上午"}),
+ S("sched","d2","午餐外面吃","全員",{t:"中午"}),
+ S("prep","prep","定菜單","米夏"),S("prep","prep","開食材單","米夏"),S("prep","prep","採買","柚柚阿姨"),
+ S("prep","prep","洗切分裝","米夏"),S("prep","prep","查天氣","未分配"),
+ S("todo","trip","車數"),S("todo","trip","集合地點和時間"),
+ S("todo","camp","租帳代搭含什麼、費用","馬大大"),S("todo","camp","入場時間","馬大大"),
+ S("todo","meal","忌口/過敏：牛、海鮮、辣","米夏"),S("todo","meal","早餐做法式吐司還是蘿蔔糕","米夏"),
+ S("todo","cost","費用分攤方式（每戶平分或按人數）","柚柚阿姨"),
+ S("todo","bday","慶生時間：下午茶還是晚餐後","柚柚阿姨"),S("todo","bday","要不要給小雷驚喜","柚柚阿姨"),
+ S("todo","bday","誰買 cupcake"),S("todo","bday","主題顏色","柚柚阿姨"),
+ S("todo","other","下雨備案：照常、延期或改民宿"),S("todo","other","取消規則先講好"),
+ S("gear","rent","帳篷（含代搭）","雷雷家"),S("gear","rent","床墊","雷雷家"),S("gear","rent","煮飯器具","雷雷家"),
+ ...["睡袋","枕頭","桌椅","餐具","燈具","電源"].map(t=>S("gear","ask",t,"馬大大")),
+ ...["棉被、枕頭","保暖衣物","盥洗用品","個人餐具","頭燈"].map(t=>S("gear","lei",t,"雷雷家")),
+ ...["多備 2 套衣物","安撫物","玩具、繪本","防蚊用品","退燒藥"].map(t=>S("gear","kid",t,"雷雷家")),
+ S("gear","share","咖啡器材","馬大大"),S("gear","share","燈串","馬大大"),
+ S("food","lunch","飯糰","米夏"),S("food","lunch","三明治","米夏"),S("food","lunch","水果"),
+ S("food","tea","咖啡豆","馬大大"),S("food","tea","甜點"),
+ S("food","dinner","湯底或壽喜燒醬汁","米夏"),S("food","dinner","肉片（等忌口確認）","米夏"),S("food","dinner","蔬菜、菇類、豆腐","米夏"),
+ S("food","bf","吐司、蛋、牛奶（法式吐司）或蘿蔔糕","米夏"),
+ ...["拉旗","氣球","桌布","生日帽","數字蠟燭"].map(t=>S("party","deco",t,"柚柚阿姨")),
+ S("party","deco","燈串固定","馬大大"),
+ S("party","cake","常溫 cupcake")
+];
+const SEED2=[{id:"v2-1",sec:"todo",grp:"meal",text:"忌口確認後，壽喜燒的肉和醬汁要不要換","who":"米夏",done:false,note:"",ord:900}];
+SEED.push(...SEED2);
+// 各區最晚完成日（用來亮燈）
+const AREAS=[["todo","待確認","2027-03-06","大小事先講定，才來得及訂、買、借"],["prep","出發前工作","2027-03-26","定菜單、採買、洗切分裝、查天氣"],["gear","裝備清單","2027-03-20","租借確認和打包"],["food","食材","2027-03-25","在家備料"],["party","慶生布置","2027-03-20","布置材料和 cupcake"],["money","費用","2027-03-31","露營後一週內結清"]];
+let flt={st:"open",who:"全部"};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let items={},settings={split:"house"},me=ls.get("camp27-me")||"";
+
+// ---- 儲存層：示範（本機）或 Firebase（兩家同步）----
+const store={mode:"local",
+ async init(){
+  const cfg=window.FIREBASE_CONFIG;
+  if(cfg&&cfg.projectId){try{await this.fb(cfg);return}catch(e){console.error(e);$("sync").textContent="連線失敗，改用示範模式"}}
+  const saved=ls.get("camp27-data");
+  if(saved){try{const d=JSON.parse(saved);items=d.items||{};settings=d.settings||settings}catch(e){}}
+  if(!Object.keys(items).length){SEED.forEach(i=>items[i.id]=i);settings.seedv=2}
+  if((settings.seedv||1)<2){SEED2.forEach(i=>{if(!items[i.id])items[i.id]=i});settings.seedv=2;this.saveLocal()}
+  render();
+ },
+ saveLocal(){ls.set("camp27-data",JSON.stringify({items,settings}))},
+ put(i){i.by=me||"";i.at=Date.now();items[i.id]=i;if(this.mode==="fb")this.col.doc(i.id).set(i);else this.saveLocal();render()},
+ del(id){delete items[id];if(this.mode==="fb")this.col.doc(id).delete();else this.saveLocal();render()},
+ set(k,v){settings[k]=v;if(this.mode==="fb")this.meta.set({settings},{merge:true});else this.saveLocal();render()},
+ load(src){return new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})},
+ async fb(cfg){
+  const v="https://www.gstatic.com/firebasejs/10.12.2/";
+  await this.load(v+"firebase-app-compat.js");await this.load(v+"firebase-firestore-compat.js");
+  firebase.initializeApp(cfg);const db=firebase.firestore();
+  this.meta=db.collection("trips").doc(window.TRIP_ID);this.col=this.meta.collection("items");this.mode="fb";
+  const m=await this.meta.get();
+  if(!m.exists||!m.data().seeded){const b=db.batch();SEED.forEach(i=>b.set(this.col.doc(i.id),i));settings.seedv=2;b.set(this.meta,{seeded:true,settings},{merge:true});await b.commit()}
+  this.meta.onSnapshot(d=>{if(d.exists&&d.data().settings)settings=d.data().settings;render()});
+  this.col.onSnapshot(q=>{items={};q.forEach(d=>items[d.id]=d.data());$("sync").textContent="兩家同步中";render()});
+ }
+};
+
+// ---- 畫面 ----
+const list=(sec,grp)=>Object.values(items).filter(i=>i.sec===sec&&(!grp||i.grp===grp)).sort((a,b)=>(a.ord||0)-(b.ord||0));
+const whoTag=w=>`<span class="who${!w||w==="未分配"?" none":""}">${esc(!w||w==="未分配"?"未分配":w)}</span>`;
+const ago=t=>{if(!t)return"";const m=Math.round((Date.now()-t)/60000);return m<1?"剛剛":m<60?m+" 分鐘前":m<1440?Math.round(m/60)+" 小時前":Math.round(m/1440)+" 天前"};
+function li(i,nocheck){
+ const isTodo=i.sec==="todo",cls=i.done?(isTodo?"done decided":"done"):"";
+ const ck=nocheck?(i.t?`<span class="time">${esc(i.t)}</span>`:""):`<button class="ck${i.done?" on":""}" data-ck="${esc(i.id)}" type="button" aria-label="${i.done?"取消勾選":"勾選"}：${esc(i.text)}" aria-pressed="${i.done}"></button>`;
+ const note=i.note?(isTodo&&i.done?`<span class="ans">決定：${esc(i.note)}</span>`:`<span class="meta">${esc(i.note)}</span>`):"";
+ const amt=i.sec==="money"?`<span class="amt">$${Number(i.amt||0).toLocaleString()}</span>`:"";
+ const by=i.by?`<span class="last">${esc(i.by)} ${ago(i.at)}更新</span>`:"";
+ const w=i.sec==="money"?`<span class="who">${esc(i.pay||"未填")}先付</span>`:whoTag(i.who);
+ return `<li class="${cls}">${ck}<button class="body" data-ed="${esc(i.id)}" type="button"><span class="t">${esc(i.text)}</span>${note}<span class="meta">${w}${by}</span></button>${amt}</li>`;
+}
+function group(sec,[g,name],extra=""){
+ const its=list(sec,g),nc=SECS[sec].nocheck,d=its.filter(i=>i.done).length;
+ return `<section class="grp${extra}"><div class="gh"><h3>${esc(name)}</h3>${nc?"":`<span class="n">${d}/${its.length}</span>`}</div>
+ <ul>${its.map(i=>li(i,nc)).join("")||`<li class="empty">還沒有項目，點下面新增</li>`}</ul>
+ <button class="add" type="button" data-add="${sec}|${g}">＋ 新增到「${esc(name)}」</button></section>`;
+}
+function secView(sec,title){
+ const s=SECS[sec];
+ return `<h2>${esc(title||s.name)}</h2>${s.note?`<p class="rule">${esc(s.note)}</p>`:""}${s.groups.map(g=>group(sec,g)).join("")}`;
+}
+function prog(sec,label,warm){const its=list(sec),d=its.filter(i=>i.done).length,p=its.length?Math.round(d/its.length*100):0;
+ return `<div class="bar"><div class="lbl"><span>${label}</span><span>${d}/${its.length}</span></div><div class="track"><div class="fill${warm?" warm":""}" style="width:${p}%"></div></div></div>`}
+function dleft(d){const [y,m,dd]=d.split("-").map(Number),now=new Date();return Math.round((new Date(y,m-1,dd)-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5)}
+const LIGHT={ok:["正常","l-ok"],warn:["注意","l-warn"],risk:["高風險","l-risk"],none:["資料不足","l-none"],done:["完成","l-ok"]};
+function light(sec,due){
+ const its=list(sec);if(!its.length)return["none",sec==="money"?"還沒有記帳":"還沒有項目"];
+ if(sec==="money")return dleft(due)<0?["warn","記得結清"]:["ok","已記 "+its.length+" 筆"];
+ const open=its.filter(i=>!i.done),un=open.filter(i=>!i.who||i.who==="未分配").length,dl=dleft(due);
+ if(!open.length)return["done","全部完成"];
+ if(dl<0)return["risk",`已過最晚日期，還有 ${open.length} 項`];
+ if(dl<=14)return["warn",`剩 ${dl} 天要完成，還有 ${open.length} 項`];
+ if(un)return["warn",`${un} 項還沒有人負責`];
+ return["ok",`還有 ${open.length} 項，${dl} 天後到期`];
+}
+const md=d=>{const [,m,dd]=d.split("-");return Number(m)+"/"+Number(dd)};
+function dash(){
+ const k=(s)=>{const its=list(s);return[its.filter(i=>i.done).length,its.length]};
+ const tot=list("money").reduce((a,i)=>a+Number(i.amt||0),0);
+ const kp=[["距離出發",$("days").textContent+" 天",""],...[["todo","待確認已決定"],["prep","出發前工作"],["gear","裝備"],["food","食材"],["party","慶生布置"]].map(([s,l])=>{const [d,t]=k(s);return[l,`${d}/${t}`,t?Math.round(d/t*100):0]}),["已記帳","$"+tot.toLocaleString(),""]];
+ const rows=AREAS.map(([s,nm,due,why])=>{const [lv,msg]=light(s,due),[lab,cls]=LIGHT[lv],its=list(s),d=its.filter(i=>i.done).length,p=its.length?Math.round(d/its.length*100):0;
+  return `<a class="arow" href="#${s==="prep"?"plan":s}"><span class="lt ${cls}">${lab}</span><span class="an"><b>${nm}</b><span class="meta">${esc(msg)}｜最晚 ${md(due)}</span></span><span class="ap">${s==="money"?"":p+"%"}</span></a>`}).join("");
+ const allp=[...PEOPLE,"米夏家","雷雷家","全員","未分配"];
+ const work=allp.map(p=>{const its=Object.values(items).filter(i=>!["role","sched","money"].includes(i.sec)&&(i.who||"未分配")===p),o=its.filter(i=>!i.done).length;return[p,o,its.length]}).filter(x=>x[2]);
+ const mx=Math.max(1,...work.map(w=>w[1]));
+ const tl=Object.values(items).filter(i=>!["role","sched","money"].includes(i.sec)).filter(i=>flt.st==="all"||(flt.st==="open"?!i.done:flt.st==="un"?!i.done&&(!i.who||i.who==="未分配"):i.done)).filter(i=>flt.who==="全部"||(i.who||"未分配")===flt.who).sort((a,b)=>AREAS.findIndex(x=>x[0]===a.sec)-AREAS.findIndex(x=>x[0]===b.sec)||(a.ord||0)-(b.ord||0));
+ const nm=s=>(AREAS.find(a=>a[0]===s)||[,""])[1];
+ const chip=(v,l)=>`<button type="button" data-st="${v}" class="${flt.st===v?"on":""}">${l}</button>`;
+ return `<div class="kpis">${kp.map(([l,v,p])=>`<div class="kpi"><span>${l}</span><b>${esc(v)}</b>${p!==""?`<div class="track"><div class="fill" style="width:${p}%"></div></div>`:""}</div>`).join("")}</div>
+ <section class="grp"><div class="gh"><h3>各區燈號</h3><span class="n">點一區直接過去</span></div><div>${rows}</div></section>
+ <div class="cards">
+ <section class="card"><h3>誰手上還有幾件</h3><div class="bars">${work.map(([p,o,t])=>`<div class="bar"><div class="lbl"><span>${esc(p)}</span><span>還有 ${o} 件／共 ${t}</span></div><div class="track"><div class="fill${p==="未分配"?" warm":""}" style="width:${o/mx*100}%"></div></div></div>`).join("")}</div></section>
+ <section class="card"><h3>待決定</h3>${list("todo").filter(i=>!i.done).slice(0,8).map(i=>`<button class="role" type="button" data-ed="${esc(i.id)}"><b>${esc(i.text)}</b><span>${whoTag(i.who)}</span></button>`).join("")||"<p>都決定好了</p>"}</section>
+ </div>
+ <section class="grp"><div class="gh"><h3>追蹤清單</h3><span class="n">${tl.length} 項</span></div>
+ <div class="filters"><div class="split">${chip("open","未完成")}${chip("un","沒人負責")}${chip("done","已完成")}${chip("all","全部")}</div>
+ <label>負責人<select id="fwho">${["全部",...allp].map(p=>`<option${p===flt.who?" selected":""}>${esc(p)}</option>`).join("")}</select></label></div>
+ <ul>${tl.map(i=>li(i,false).replace('<span class="meta">',`<span class="meta"><span class="who area">${esc(nm(i.sec))}</span>`)).join("")||`<li class="empty">這個篩選下沒有項目</li>`}</ul></section>
+ <details class="card rules"><summary>燈號怎麼算</summary><ul class="rl">
+ <li><span class="lt l-ok">正常</span>進度照走，或全部完成。</li>
+ <li><span class="lt l-warn">注意</span>離該區最晚日期 14 天內還沒做完，或有項目沒人負責。</li>
+ <li><span class="lt l-risk">高風險</span>已經過了最晚日期還有沒做完的。</li>
+ <li><span class="lt l-none">資料不足</span>這區還沒有任何項目或記帳。</li>
+ <li>最晚日期：${AREAS.map(a=>a[1]+" "+md(a[2])).join("、")}。</li></ul></details>`;
+}
+function home(){
+ return `<div class="cards">
+ <div class="card"><h3>基本資訊</h3><dl class="facts"><dt>日期</dt><dd>2027/3/27（六）–3/28（日），住一晚</dd><dt>地點</dt><dd>苗栗南庄 蘿菈松靜</dd><dt>營位</dt><dd>松林A區 2帳包區（已訂）</dd><dt>人數</dt><dd>米夏家 2 大＋雷雷家 2 大 1 小，共 5 人</dd><dt>租帳</dt><dd>含代搭，內容與費用待營區確認</dd></dl></div>
+ <div class="card"><h3>準備進度</h3><div class="bars">${prog("todo","待確認已決定",1)}${prog("prep","出發前工作")}${prog("gear","裝備清單")}${prog("food","食材")}${prog("party","慶生布置")}</div></div>
+ </div>
+ <p class="rule">原則：煮飯的人不洗碗、不顧小孩；共用裝備只帶一份；越後面的餐越簡單。</p>
+ <section class="grp"><div class="gh"><h3>分工</h3></div><div style="padding:4px 14px 10px">${list("role").map(i=>`<button class="role" type="button" data-ed="${esc(i.id)}"><b>${esc(i.text)}</b><span>${esc(i.note)}</span></button>`).join("")}</div></section>
+ ${SECS.sched.groups.map(g=>group("sched",g," tl")).join("")}
+ ${group("prep",SECS.prep.groups[0])}`;
+}
+function money(){
+ const its=list("money"),tot=its.reduce((a,i)=>a+Number(i.amt||0),0);
+ const paid=h=>its.filter(i=>i.pay===h).reduce((a,i)=>a+Number(i.amt||0),0);
+ const share=h=>settings.split==="head"?tot*HOUSES[h]/5:tot/2;
+ const diff=paid("米夏家")-share("米夏家");
+ const settle=Math.abs(diff)<1?"目前兩家剛好打平":diff>0?`雷雷家要給米夏家 $${Math.round(diff).toLocaleString()}`:`米夏家要給雷雷家 $${Math.round(-diff).toLocaleString()}`;
+ return `<h2>費用</h2><p class="rule">營位、租借、食材、交通，由柚柚阿姨彙整。誰先付就記一筆，網站自動算兩家怎麼補。</p>
+ <div class="cards"><div class="card"><h3>總支出</h3><div class="big">$${tot.toLocaleString()}</div><p class="settle">${settle}</p></div>
+ <div class="card"><h3>分攤方式</h3><div class="split"><button type="button" data-split="house" class="${settings.split!=="head"?"on":""}">每戶平分</button><button type="button" data-split="head" class="${settings.split==="head"?"on":""}">按人數 2：3</button></div>
+ <dl class="facts" style="margin-top:12px">${Object.keys(HOUSES).map(h=>`<dt>${h}</dt><dd>已付 $${paid(h).toLocaleString()}，應付 $${Math.round(share(h)).toLocaleString()}</dd>`).join("")}</dl></div></div>
+ ${group("money",SECS.money.groups[0])}`;
+}
+function render(){
+ const tab=(location.hash||"#home").slice(1),cur=TABS.some(t=>t[0]===tab)?tab:"home";
+ const cnt=s=>{const its=list(s);return its.length-its.filter(i=>i.done).length};
+ $("tabs").innerHTML=TABS.map(([k,v])=>{const c=["gear","food","todo","party"].includes(k)?cnt(k):0;return `<a href="#${k}" class="${k===cur?"on":""}">${v}${c?`<small>${c}</small>`:""}</a>`}).join("");
+ const demo=store.mode==="local"?`<div class="demo">示範模式：現在的修改只存在這台裝置，還不會同步給另一家。接上雲端後，兩家打開同一個網址就會即時看到彼此的更新。</div>`:"";
+ $("view").innerHTML=demo+(cur==="home"?dash():cur==="plan"?home():cur==="money"?money():secView(cur));
+ $("fab").dataset.add=cur==="home"?"todo|trip":cur==="plan"?"prep|prep":cur==="money"?"money|cost":cur+"|"+SECS[cur].groups[0][0];
+}
+function days(){const now=new Date(),t=new Date(2027,2,27),d=Math.ceil((t-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);$("days").textContent=d>0?d:0}
+
+// ---- 編輯表單 ----
+function openSheet(i,isNew){
+ const s=SECS[i.sec],gopts=s.groups.map(([g,nm])=>`<option value="${g}"${g===i.grp?" selected":""}>${esc(nm)}</option>`).join("");
+ const opt=(arr,v)=>arr.map(x=>`<option${x===v?" selected":""}>${esc(x)}</option>`).join("");
+ let f=`<h3>${isNew?"新增":"編輯"}｜${esc(s.name)}</h3>
+ <label>項目<input name="text" required value="${esc(i.text)}" placeholder="例如：延長線"></label>`;
+ if(i.sec==="money")f+=`<div class="row2"><label>金額<input name="amt" type="number" inputmode="numeric" min="0" value="${esc(i.amt||"")}"></label><label>誰先付<select name="pay">${opt(Object.keys(HOUSES),i.pay||"米夏家")}</select></label></div>`;
+ else f+=`<div class="row2"><label>負責人<select name="who">${opt(WHO,i.who||"未分配")}</select></label>${s.groups.length>1?`<label>分類<select name="grp">${gopts}</select></label>`:""}</div>`;
+ if(i.sec==="sched")f+=`<label>時段<input name="t" value="${esc(i.t||"")}" placeholder="例如：上午、14:00"></label>`;
+ f+=`<label>${i.sec==="todo"?"決定的內容／備註":"備註"}<textarea name="note">${esc(i.note||"")}</textarea></label>
+ <div class="btns">${isNew?"":`<button type="button" class="del" id="del">刪除</button>`}<button type="button" class="sec" id="cancel">取消</button><button class="pri">儲存</button></div>`;
+ const form=$("f");form.innerHTML=f;form.dataset.id=i.id;form._item=i;$("sheet").hidden=false;
+ setTimeout(()=>form.elements.text.focus(),50);
+ if(!isNew)$("del").onclick=()=>{if($("del").dataset.sure){store.del(i.id);close()}else{$("del").dataset.sure=1;$("del").textContent="再按一次確定刪除"}};
+ $("cancel").onclick=close;
+}
+function close(){$("sheet").hidden=true}
+$("f").addEventListener("submit",e=>{e.preventDefault();const form=e.target,i={...form._item},fd=new FormData(form);
+ for(const [k,v] of fd)i[k]=k==="amt"?Number(v)||0:String(v).trim();if(!i.text)return;store.put(i);close()});
+$("sheet").addEventListener("click",e=>{if(e.target.id==="sheet")close()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+document.addEventListener("click",e=>{
+ const ck=e.target.closest("[data-ck]");if(ck){const i={...items[ck.dataset.ck],done:!items[ck.dataset.ck].done};store.put(i);return}
+ const ed=e.target.closest("[data-ed]");if(ed){openSheet(items[ed.dataset.ed],false);return}
+ const ad=e.target.closest("[data-add]");if(ad){const [sec,grp]=ad.dataset.add.split("|");const max=Math.max(0,...Object.values(items).map(i=>i.ord||0));
+  openSheet({id:"i"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),sec,grp,text:"",who:"未分配",done:false,note:"",ord:max+1},true);return}
+ const sp=e.target.closest("[data-split]");if(sp)store.set("split",sp.dataset.split);
+ const st=e.target.closest("[data-st]");if(st){flt.st=st.dataset.st;render()}
+});
+$("me").innerHTML=`<option value="">選一下名字</option>`+PEOPLE.map(p=>`<option${p===me?" selected":""}>${p}</option>`).join("");
+document.addEventListener("change",e=>{if(e.target.id==="fwho"){flt.who=e.target.value;render()}});
+$("me").onchange=e=>{me=e.target.value;ls.set("camp27-me",me)};
+window.addEventListener("hashchange",()=>{render();scrollTo(0,0)});
+days();store.init();
+}
+</script>
+</body>
+</html>
