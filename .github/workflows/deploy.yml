@@ -1,0 +1,30 @@
+name: 部署到 Firebase Hosting
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: deploy
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      KEY: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+    steps:
+      - uses: actions/checkout@v4
+        if: env.KEY != ''
+      - uses: actions/setup-node@v4
+        if: env.KEY != ''
+        with:
+          node-version: 22
+      - name: 部署
+        if: env.KEY != ''
+        run: |
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/key.json"
+          printf '%s' "$KEY" > "$GOOGLE_APPLICATION_CREDENTIALS"
+          PROJECT=$(jq -r .project_id "$GOOGLE_APPLICATION_CREDENTIALS")
+          npx --yes firebase-tools@16.0.1 deploy --only hosting --project "$PROJECT" --non-interactive
+      - name: 還沒設定金鑰
+        if: env.KEY == ''
+        run: echo "::notice::還沒設定 FIREBASE_SERVICE_ACCOUNT，這次不部署。步驟見 README.md。"

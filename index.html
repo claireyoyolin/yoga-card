@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>瑜伽點數卡</title>
-<meta name="description" content="給瑜伽老師用的電子點數卡，取代紙本上課小卡。一人一張卡、跨班通用；切換班級只看該班學生，上課一鍵扣一堂並記下日期和班級，也能補登、標記先上課未付款，並匯出備份檔。資料存在裝置上。">
+<meta name="description" content="給瑜伽老師用的電子點數卡，取代紙本上課小卡。一人一張卡、跨班通用；切換班級只看該班學生，上課一鍵扣一堂並記下日期和班級，也能補登、標記先上課未付款，並匯出備份檔。可多台裝置雲端同步。">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="點數卡">
 <meta name="theme-color" content="#5f8c6e">
 <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACpklEQVR42u3dTVbiQBSAUclhn7oCluDAsSNX4FIdOOEACRWgft6re4fdnLKp/vJiMOk+vH+f3uCWxRYgDsSBOBAH4kAciANxIA7EAeJAHIgDcSAOxIE4EAfiQBwgDsSBOBAH4kAciANxIA7EAeJAHIgDcSAOxIE4EAfiQByIA8SBOHiBY8ev/Xv68hdQ4uPns8vXPbT/XxM0EaWSRRmBNN69dpNDFuFGyKIMI6RnHMoIuqsuZekXh7ERd28XZejDaQVxECIO55ToZxaTA3EgDsSBOBAH4kAcZHEc/494cWPLw5/5ZF2nnop3gj3/bjfud9q1eNZ1ShbMeVrZfsPl25F1nXm/5yjZo5lfM28cpsIgfbhaIU4cew+atddnXcfkwORAHIgDcVS29yPCtddnXcfkwOR4+qDZfmXWdWafHCW7M/NrZj+tzDkVhvrB/dA/sv/nfo69S00UB73icLWCOBAH4kAciANxIA7EgTgQB4iDcp6yD79OPZ6y95R9wNOKp+xNjqf26O6XOF/n4sUbvzX+OvNOjhpH4fV2n/9KrHVcrbSYYdGfbZkujpc/1V54Q2+UdUwOTA7EgTgQR6cri4e/8y+8vIyyjsnR6Aoo+r8bNmMcNZ47vd738k8kR1unmXF/8Hb3MCpcP+s6DUaOp+w9ZR9wcqwdFu7naDY5PGWf+TtuVyu4lEUciANxIA7EgThAHIgDcSAOMsQx2n1NWdXbZ5MDcTBaHM4scc8pLSaHPuLurdMKXeMwPILu6pLmnSjj5SreYHyTu44DHWZL4vemjGCTwxQJdET1jANXK4gDcSAOEAfiQByIA3EgDsSBOBAH4kAcIA7EgTgQB+JAHIgDcSAOxAHiQByIA3EgDsSBOBAH4kAcIA7EgTgQB+JAHIgDcZDHH3NZpk4AYtsMAAAAAElFTkSuQmCC">
 <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACpklEQVR42u3dTVbiQBSAUclhn7oCluDAsSNX4FIdOOEACRWgft6re4fdnLKp/vJiMOk+vH+f3uCWxRYgDsSBOBAH4kAciANxIA7EAeJAHIgDcSAOxIE4EAfiQBwgDsSBOBAH4kAciANxIA7EAeJAHIgDcSAOxIE4EAfiQByIA8SBOHiBY8ev/Xv68hdQ4uPns8vXPbT/XxM0EaWSRRmBNN69dpNDFuFGyKIMI6RnHMoIuqsuZekXh7ERd28XZejDaQVxECIO55ToZxaTA3EgDsSBOBAH4kAcZHEc/494cWPLw5/5ZF2nnop3gj3/bjfud9q1eNZ1ShbMeVrZfsPl25F1nXm/5yjZo5lfM28cpsIgfbhaIU4cew+atddnXcfkwORAHIgDcVS29yPCtddnXcfkwOR4+qDZfmXWdWafHCW7M/NrZj+tzDkVhvrB/dA/sv/nfo69S00UB73icLWCOBAH4kAciANxIA7EgTgQB4iDcp6yD79OPZ6y95R9wNOKp+xNjqf26O6XOF/n4sUbvzX+OvNOjhpH4fV2n/9KrHVcrbSYYdGfbZkujpc/1V54Q2+UdUwOTA7EgTgQR6cri4e/8y+8vIyyjsnR6Aoo+r8bNmMcNZ47vd738k8kR1unmXF/8Hb3MCpcP+s6DUaOp+w9ZR9wcqwdFu7naDY5PGWf+TtuVyu4lEUciANxIA7EgThAHIgDcSAOMsQx2n1NWdXbZ5MDcTBaHM4scc8pLSaHPuLurdMKXeMwPILu6pLmnSjj5SreYHyTu44DHWZL4vemjGCTwxQJdET1jANXK4gDcSAOEAfiQByIA3EgDsSBOBAH4kAcIA7EgTgQB+JAHIgDcSAOxAHiQByIA3EgDsSBOBAH4kAcIA7EgTgQB+JAHIgDcZDHH3NZpk4AYtsMAAAAAElFTkSuQmCC">
+<link rel="manifest" href="manifest.webmanifest">
 <style>
   :root {
     --fs: 20px;
@@ -97,7 +98,7 @@
   .row { display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 0; }
   .row > button { flex: 1 1 40%; }
   label.f { display: block; margin: 12px 0 4px; color: var(--muted); font-size: .85em; }
-  input[type=text], input[type=number], input[type=date], select {
+  input[type=text], input[type=number], input[type=date], input[type=email], input[type=password], select {
     width: 100%; padding: .55em .7em; border: 2px solid var(--line); border-radius: 12px; background: #fff; min-height: 2.6em;
   }
   input:focus, select:focus { outline: none; border-color: var(--main); }
@@ -120,6 +121,12 @@
   }
   .toast span { flex: 1; }
   .toast button { background: #fff; color: #222; font-weight: 700; min-height: 2.2em; }
+  .sync { font-size: .7em; font-weight: 400; background: rgba(255,255,255,.18); border-radius: 999px; padding: 2px 10px; margin-top: 6px; display: inline-block; }
+  .sync.off { background: var(--orange-bg); color: var(--orange); }
+  .gate { background: var(--card); border-radius: 16px; padding: 20px 18px; max-width: 480px; margin: 24px auto; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .gate h2 { margin: 0 0 8px; font-size: 1.2em; }
+  .gate .err { color: var(--red); font-size: .85em; min-height: 1.4em; margin: 10px 0; }
+  .gate code { display: block; background: #eceae4; border-radius: 8px; padding: 8px; word-break: break-all; user-select: all; -webkit-user-select: all; }
   .hidden { display: none !important; }
 </style>
 </head>
@@ -127,9 +134,10 @@
 <header>
   <h1><span>🧘 瑜伽點數卡</span><span class="today" id="today"></span></h1>
   <div class="chips" id="chips"></div>
+  <div class="sync hidden" id="sync"></div>
 </header>
 <main id="main"></main>
-<div class="bar">
+<div class="bar" id="bar">
   <button class="primary" id="btnAddStu">＋ 新增學生</button>
   <button class="soft" id="btnSettings">⚙ 備份・設定</button>
 </div>
@@ -137,6 +145,8 @@
 <div id="toast"></div>
 <input type="file" id="fileIn" accept=".json,application/json,text/plain" class="hidden">
 
+<script src="firebase-config.js"></script>
+<script src="cloud.js"></script>
 <script>
 (function () {
   "use strict";
@@ -144,7 +154,14 @@
      第 1 版（yoga-punch-card-v1）把學生放在各班底下，讀到時會自動轉換，舊資料不刪。 */
   var KEY = "yoga-punch-card-v2";
   var OLD_KEY = "yoga-punch-card-v1";
+  var UI_KEY = "yoga-punch-ui";
+  var UPLOADED_KEY = "yoga-punch-uploaded";
   var ALL = "all";
+  /* firebase-config.js 有填 apiKey 就用雲端，沒填就維持單機。 */
+  var cloud = !!(window.FIREBASE_CONFIG && window.FIREBASE_CONFIG.apiKey);
+  var gate = cloud ? "loading" : "";   // loading / out / denied / broken；空字串 = 可以用
+  var me = null;
+  var localData = null;
   var WEEK = ["日", "一", "二", "三", "四", "五", "六"];
   var storageOK = true;
   var state;
@@ -167,22 +184,27 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
+  /* 雲端用 id 當文件名稱，不能有斜線之類的字元。 */
+  function safeId(x) { return String(x).replace(/[^\w-]/g, "_"); }
   function num(x) { var n = Number(x); return isFinite(n) ? n : 0; }
 
   /* ---------- 資料 ---------- */
   function blank() { return { v: 2, students: [], classes: [], cur: null, lastBackup: null, big: false, dupSeen: "" }; }
 
   function cleanStudent(s, seen) {
-    var id = s && s.id && !seen[s.id] ? String(s.id) : uid();
+    var id = s && s.id && !seen[safeId(s.id)] ? safeId(s.id) : uid();
     seen[id] = true;
+    var used = {};
+    function rowId(x) { var i = x && !used[safeId(x)] ? safeId(x) : uid(); used[i] = true; return i; }
     return {
       id: id,
+      ct: num(s && s.ct) || Object.keys(seen).length,
       name: String((s && s.name) || "（沒有名字）").slice(0, 30),
       buys: ((s && s.buys) || []).map(function (b) {
-        return { id: b.id || uid(), date: b.date || todayStr(), n: Math.max(0, num(b.n)), paid: !!b.paid, paidDate: b.paidDate || null };
+        return { id: rowId(b.id), date: b.date || todayStr(), n: Math.max(0, num(b.n)), paid: !!b.paid, paidDate: b.paidDate || null, by: String(b.by || "") };
       }),
       visits: ((s && s.visits) || []).map(function (v) {
-        return { id: v.id || uid(), date: v.date || todayStr(), at: num(v.at), cls: v.cls || null, cn: v.cn || "" };
+        return { id: rowId(v.id), date: v.date || todayStr(), at: num(v.at), cls: v.cls ? safeId(v.cls) : null, cn: String(v.cn || ""), by: String(v.by || "") };
       })
     };
   }
@@ -191,8 +213,8 @@
   function fromV1(d) {
     var out = blank(), seen = {};
     out.big = !!d.big; out.lastBackup = d.lastBackup || null;
-    (d.classes || []).forEach(function (c) {
-      var k = { id: c.id ? String(c.id) : uid(), name: String(c.name || "班級"), members: [] };
+    (d.classes || []).forEach(function (c, i) {
+      var k = { id: c.id ? safeId(c.id) : uid(), ct: i + 1, name: String(c.name || "班級"), members: [] };
       (c.students || []).forEach(function (s) {
         var st = cleanStudent(s, seen);
         st.visits.forEach(function (v) { v.cls = k.id; v.cn = k.name; });
@@ -208,10 +230,10 @@
     out.big = !!d.big; out.lastBackup = d.lastBackup || null; out.dupSeen = d.dupSeen || "";
     out.students = (d.students || []).map(function (s) { return cleanStudent(s, seen); });
     var ids = {}; out.students.forEach(function (s) { ids[s.id] = true; });
-    out.classes = (d.classes || []).map(function (c) {
+    out.classes = (d.classes || []).map(function (c, i) {
       var m = [];
-      (c.members || []).forEach(function (x) { if (ids[x] && m.indexOf(x) < 0) m.push(x); });
-      return { id: c.id ? String(c.id) : uid(), name: String(c.name || "班級"), members: m };
+      (c.members || []).forEach(function (x) { x = safeId(x); if (ids[x] && m.indexOf(x) < 0) m.push(x); });
+      return { id: c.id ? safeId(c.id) : uid(), ct: num(c.ct) || i + 1, name: String(c.name || "班級"), members: m };
     });
     out.cur = d.cur === ALL || out.classes.some(function (k) { return k.id === d.cur; }) ? d.cur : (out.classes[0] ? out.classes[0].id : ALL);
     return out;
@@ -237,10 +259,136 @@
     if (navigator.storage && navigator.storage.persist) { try { navigator.storage.persist(); } catch (e) {} }
   }
   function save() {
+    if (cloud) { saveUi(); if (!gate) YogaCloud.commit(state); return; }
     if (!storageOK) return;
     try { localStorage.setItem(KEY, JSON.stringify(state)); }
     catch (e) { storageOK = false; render(); }
   }
+
+  /* ---------- 雲端 ---------- */
+  /* 每台裝置自己的設定（目前班級、字的大小…）不同步。 */
+  function saveUi() {
+    try { localStorage.setItem(UI_KEY, JSON.stringify({ cur: state.cur, big: state.big, dupSeen: state.dupSeen, lastBackup: state.lastBackup })); } catch (e) {}
+  }
+  function loadCloud() {
+    state = blank();
+    try {
+      var ui = JSON.parse(localStorage.getItem(UI_KEY) || "{}");
+      state.cur = ui.cur || ALL; state.big = !!ui.big; state.dupSeen = ui.dupSeen || ""; state.lastBackup = ui.lastBackup || null;
+      if (!localStorage.getItem(UPLOADED_KEY)) {
+        var raw = localStorage.getItem(KEY) || localStorage.getItem(OLD_KEY);
+        localData = raw ? toState(JSON.parse(raw)) : null;
+        if (localData && !localData.students.length && !localData.classes.length) localData = null;
+      }
+    } catch (e) {}
+  }
+  /* Firebase 套件內部崩潰後就不會再同步，重新載入即可恢復（還沒上傳的紀錄存在裝置裡，不會掉）。 */
+  function onCrash(e) {
+    if (!/INTERNAL ASSERTION FAILED/.test(String((e.reason || e.error || {}).message || e.message))) return;
+    var last = 0;
+    try { last = +sessionStorage.getItem("yoga-crash") || 0; sessionStorage.setItem("yoga-crash", Date.now()); } catch (x) { return; }
+    if (Date.now() - last > 60000) location.reload();
+    else toast("⚠ 雲端同步停住了，請關掉再重新打開點數卡。");
+  }
+  function startCloud() {
+    window.addEventListener("error", onCrash);
+    window.addEventListener("unhandledrejection", onCrash);
+    YogaCloud.start(window.FIREBASE_CONFIG, {
+      onAuth: function (st, info) {
+        me = info || null;
+        if (st === "ok") { if (gate) gate = "loading"; onStatus(); return; }
+        if (gate !== st) { state.students = []; state.classes = []; closeModal(); detailId = null; }
+        gate = st; render();
+      },
+      onData: function (col, list) {
+        /* 沿用同一個物件，開著的視窗才不會改到舊資料。 */
+        var old = {}; state[col].forEach(function (x) { old[x.id] = x; });
+        state[col] = list.map(function (x) { return old[x.id] ? Object.assign(old[x.id], x) : x; });
+        if (!gate) remoteRender();
+      },
+      onStatus: onStatus,
+      onError: function (e) {
+        console.error(e);
+        var code = e && e.code;
+        if (code === "permission-denied" && gate) { gate = "broken"; render(); }
+        else toast(code === "not-found" ? "⚠ 沒有存成功：這筆資料已經被別人刪掉了。"
+          : code === "resource-exhausted" ? "⚠ 沒有存成功：今天的雲端用量到上限了。"
+          : "⚠ 剛才的動作沒有存成功，這筆資料可能剛被別人改過，請再看一次。");
+      }
+    }).catch(function (e) { console.error(e); gate = "broken"; render(); });
+  }
+  var wasOnline = false;
+  function onStatus() {
+    var on = !!YogaCloud.status().online;
+    if (on !== wasOnline) { wasOnline = on; if (!gate) remoteRender(); }
+    if (gate === "loading" && me && YogaCloud.status().ready) { gate = ""; render(); }
+    renderSync();
+  }
+  function renderSync() {
+    var el = document.getElementById("sync"), st = cloud && !gate ? YogaCloud.status() : null;
+    el.classList.toggle("hidden", !st);
+    if (!st) return;
+    el.classList.toggle("off", !st.online);
+    el.textContent = !st.online ? (st.pending ? "📴 離線中，有資料還沒上傳，連上網會自動存" : "📴 離線中，可以照常使用")
+      : st.pending ? "⏳ 存檔中…" : "☁ 已存到雲端・" + me.name;
+  }
+  /* 別台裝置的更新進來時，如果正在打字或手指按著，就等一下再重畫。 */
+  var pressing = false, renderWaiting = false;
+  function remoteRender() {
+    var a = document.activeElement;
+    if (pressing || (a && a.id === "search")) { renderWaiting = true; return; }
+    renderWaiting = false; render(); refreshDetail();
+  }
+  function flushRender() { setTimeout(function () { if (renderWaiting) remoteRender(); }, 300); }
+  document.addEventListener("pointerdown", function () { pressing = true; });
+  ["pointerup", "pointercancel"].forEach(function (n) { document.addEventListener(n, function () { setTimeout(function () { pressing = false; }, 100); flushRender(); }); });
+  document.addEventListener("focusout", flushRender);
+
+  function uploadLocal() {
+    var added = 0;
+    localData.students.forEach(function (s) { if (!findStu(s.id)) { state.students.push(s); added++; } });
+    localData.classes.forEach(function (k) {
+      var c = classById(k.id);
+      if (!c) state.classes.push(k);
+      else k.members.forEach(function (x) { if (c.members.indexOf(x) < 0) c.members.push(x); });
+    });
+    save(); localDone(); render(); toast("已把 " + added + " 位學生存到雲端");
+  }
+  function localDone() { localData = null; try { localStorage.setItem(UPLOADED_KEY, "1"); } catch (e) {} }
+
+  var gateShown = "";
+  function renderGate() {
+    if (gateShown === gate) return; // 不重畫，免得清掉打到一半的密碼
+    gateShown = gate;
+    var h = "";
+    if (gate === "loading") h = '<div class="empty"><p>連線中…</p><p class="muted">第一次使用需要網路。</p></div>';
+    else if (gate === "out") h = '<form class="gate" id="login"><h2>老師登入</h2>' +
+      '<label class="f" for="inEmail">Email</label><input type="email" id="inEmail" autocomplete="username" required>' +
+      '<label class="f" for="inPw">密碼</label><input type="password" id="inPw" autocomplete="current-password" required>' +
+      '<div class="err" id="loginErr" role="alert"></div>' +
+      '<button class="primary" type="submit" style="width:100%">登入</button>' +
+      '<div class="row"><button class="soft" type="button" data-act="forgot">忘記密碼</button></div></form>';
+    else if (gate === "denied") h = '<div class="gate"><h2>這個帳號還沒開通</h2><p>請把下面這串代碼傳給管理的人，加進老師名單後就會自動進入。</p><code>' + esc(me.uid) +
+      '</code><p class="muted">' + esc(me.email) + '</p><button class="soft" data-act="signOut">改用別的帳號</button></div>';
+    else h = '<div class="gate"><h2>連不上雲端</h2><p>請確認網路後重新整理。如果一直這樣，可能是 firebase-config.js 或資料庫規則還沒設定好。</p>' +
+      '<div class="row"><button class="primary" data-act="reload">重新整理</button></div></div>';
+    document.getElementById("main").innerHTML = h;
+  }
+  function loginError(e) {
+    var c = (e && e.code) || "";
+    return /network/.test(c) ? "沒有網路，請連上網再試。"
+      : /too-many/.test(c) ? "試太多次了，請等幾分鐘再試。"
+      : /password|credential|user-not-found|invalid-email|invalid-login/.test(c) ? "Email 或密碼不對。"
+      : /user-disabled/.test(c) ? "這個帳號已停用。" : "登入失敗（" + c + "）";
+  }
+  document.addEventListener("submit", function (e) {
+    if (e.target.id !== "login") return;
+    e.preventDefault();
+    var btn = e.target.querySelector("[type=submit]"), err = document.getElementById("loginErr");
+    btn.disabled = true; err.textContent = "";
+    YogaCloud.signIn(document.getElementById("inEmail").value.trim(), document.getElementById("inPw").value)
+      .catch(function (x) { btn.disabled = false; err.textContent = loginError(x); });
+  });
 
   function classById(id) { return state.classes.find(function (k) { return k.id === id; }) || null; }
   function curClass() {
@@ -274,6 +422,11 @@
   function render() {
     document.documentElement.classList.toggle("big", !!state.big);
     document.getElementById("today").textContent = "今天 " + showDate(todayStr());
+    document.getElementById("chips").classList.toggle("hidden", !!gate);
+    document.getElementById("bar").classList.toggle("hidden", !!gate);
+    renderSync();
+    if (gate) return renderGate();
+    gateShown = "";
     var c = curClass();
     var chips = '<button class="chip' + (!c ? " on" : "") + '" data-act="cls" data-id="' + ALL + '">全部學生</button>' +
       state.classes.map(function (k) {
@@ -282,7 +435,10 @@
     document.getElementById("chips").innerHTML = chips + '<button class="chip add" data-act="addClass">＋ 新班級</button>';
 
     var h = "";
-    if (!storageOK) h += '<div class="banner bad">⚠ 這個畫面沒辦法把資料存起來，關掉就會不見。請用 Safari 或 Chrome 打開這個檔案。</div>';
+    if (cloud && localData && YogaCloud.status().online) h += '<div class="banner info">📤 這台裝置上有之前存的 ' + localData.students.length +
+      ' 位學生，要加到雲端、讓所有老師都看得到嗎？<br><button data-act="upload">加到雲端</button> <button data-act="uploadNo">不用</button></div>';
+    if (cloud) { /* 雲端模式不用提醒備份 */ }
+    else if (!storageOK) h += '<div class="banner bad">⚠ 這個畫面沒辦法把資料存起來，關掉就會不見。請用 Safari 或 Chrome 打開這個檔案。</div>';
     else if (needBackupHint()) h += '<div class="banner warn">💾 ' + (state.lastBackup ? "超過兩週沒備份了" : "還沒有備份過") + '，按下方「備份・設定」存一份，換手機才不會不見。</div>';
     if (notice) h += '<div class="banner info">' + esc(notice) + '<br><button data-act="noticeOk">知道了</button></div>';
     var dups = dupNames();
@@ -384,8 +540,9 @@
       '<div class="row"><button class="soft" data-act="close">取消</button><button class="primary" data-act="saveClass">新增</button></div>');
   }
   function notInClass(c) { return state.students.filter(function (s) { return c.members.indexOf(s.id) < 0; }); }
+  var formCls = null;
   function addStuForm() {
-    var c = curClass();
+    var c = curClass(); formCls = c ? c.id : null;
     if (!c && !state.classes.length && !state.students.length) return addClassForm();
     var h = "<h2>" + (c ? "新增學生到「" + esc(c.name) + "」" : "新增學生") + "</h2>";
     if (c && notInClass(c).length) {
@@ -435,8 +592,8 @@
   function readN() { var v = parseInt(document.getElementById("inN").value, 10); return isNaN(v) || v < 0 ? null : Math.min(v, 500); }
 
   function createStudent(name, n, paid, c) {
-    var st = { id: uid(), name: name, buys: [], visits: [] };
-    if (n > 0) st.buys.push({ id: uid(), date: todayStr(), n: n, paid: paid, paidDate: paid ? todayStr() : null });
+    var st = { id: uid(), ct: Date.now(), name: name, buys: [], visits: [] };
+    if (n > 0) st.buys.push({ id: uid(), date: todayStr(), n: n, paid: paid, paidDate: paid ? todayStr() : null, by: me ? me.name : "" });
     state.students.push(st);
     if (c) c.members.push(st.id);
     save(); closeModal(); render(); toast("已新增 " + esc(name) + (c ? "（" + esc(c.name) + "）" : ""));
@@ -458,9 +615,14 @@
       ask("已經沒有剩餘堂數", esc(s.name) + " 的堂數用完了。還是要記錄今天上課嗎？<br>會記成「先上課、還沒買」，之後買堂數時會自動補扣。", "記錄上課", function () { doUse(s, null, c ? c.id : null); });
     } else doUse(s, null, c ? c.id : null);
   }
+  function stillHere(s) {
+    if (findStu(s.id)) return true;
+    toast("這位學生剛剛被刪除或合併了，沒有記錄。"); return false;
+  }
   function doUse(s, date, clsId) {
+    if (!stillHere(s)) return;
     var k = clsId ? classById(clsId) : null;
-    var v = { id: uid(), date: date || todayStr(), at: Date.now(), cls: k ? k.id : null, cn: k ? k.name : "" };
+    var v = { id: uid(), date: date || todayStr(), at: Date.now(), cls: k ? k.id : null, cn: k ? k.name : "", by: me ? me.name : "" };
     s.visits.push(v); save(); render();
     var n = left(s);
     toast("已記錄 " + esc(s.name) + " " + showDate(v.date) + (k ? "「" + esc(k.name) + "」" : "") + " 上課，" + (n >= 0 ? "剩 " + n + " 堂" : "先上課 " + (-n) + " 堂還沒買"), function () {
@@ -470,7 +632,11 @@
 
   /* ---------- 學生資料 ---------- */
   var detailId = null;
-  function refreshDetail() { if (detailId && document.querySelector("#modal .sheet[data-detail]")) showDetail(detailId); }
+  function refreshDetail() {
+    var el = document.querySelector("#modal .sheet[data-detail]"); if (!detailId || !el) return;
+    var top = el.scrollTop; showDetail(detailId);
+    el = document.querySelector("#modal .sheet"); if (el) el.scrollTop = top;
+  }
   function showDetail(id) {
     var s = findStu(id); if (!s) { detailId = null; return closeModal(); }
     detailId = id;
@@ -492,14 +658,14 @@
 
     h += "<h3>購買紀錄</h3>";
     h += buys.length ? '<div class="list">' + buys.map(function (b) {
-      return '<div class="li"><div>' + showDate(b.date, true) + "　<b>" + b.n + " 堂</b><br><small>" + (b.paid ? "✓ 已付款" + (b.paidDate ? "（" + showDate(b.paidDate) + "）" : "") : '<span class="zero">還沒付款</span>') + "</small></div>" +
+      return '<div class="li"><div>' + showDate(b.date, true) + "　<b>" + b.n + " 堂</b><br><small>" + (b.paid ? "✓ 已付款" + (b.paidDate ? "（" + showDate(b.paidDate) + "）" : "") : '<span class="zero">還沒付款</span>') + (b.by ? "・" + esc(b.by) : "") + "</small></div>" +
         "<div>" + (b.paid ? "" : '<button class="primary" data-act="markPaid" data-id="' + esc(s.id) + '" data-b="' + esc(b.id) + '">收到錢了</button> ') +
         '<button class="soft" data-act="delBuy" data-id="' + esc(s.id) + '" data-b="' + esc(b.id) + '">刪除</button></div></div>';
     }).join("") + "</div>" : '<p class="muted">還沒有購買紀錄。</p>';
 
     h += "<h3>上課紀錄（" + visits.length + " 堂）</h3>";
     h += visits.length ? '<div class="list">' + visits.map(function (v) {
-      return '<div class="li"><div>' + showDate(v.date, true) + "<br><small>" + esc(visitClassName(v)) + '</small></div><button class="soft" data-act="delVisit" data-id="' + esc(s.id) + '" data-v="' + esc(v.id) + '">刪除</button></div>';
+      return '<div class="li"><div>' + showDate(v.date, true) + "<br><small>" + esc(visitClassName(v)) + (v.by ? "・" + esc(v.by) : "") + '</small></div><button class="soft" data-act="delVisit" data-id="' + esc(s.id) + '" data-v="' + esc(v.id) + '">刪除</button></div>';
     }).join("") + "</div>" : '<p class="muted">還沒有上課紀錄。</p>';
 
     var same = sameNameOthers(s);
@@ -540,6 +706,7 @@
       '<div class="row"><button class="soft" data-act="back" data-id="' + esc(s.id) + '">返回</button><button class="primary" data-act="saveBack" data-id="' + esc(s.id) + '">補登</button></div>');
   }
   function mergeInto(s, others) {
+    others = others.filter(function (o) { return findStu(o.id); });
     others.forEach(function (o) {
       s.buys = s.buys.concat(o.buys);
       s.visits = s.visits.concat(o.visits);
@@ -557,7 +724,9 @@
     var c = curClass();
     var last = state.lastBackup ? new Date(state.lastBackup) : null;
     openModal("<h2>備份・設定</h2>" +
-      "<h3>💾 備份</h3><p class='muted'>資料只存在這台裝置。換手機、清除瀏覽器資料就會不見，所以請定期存一份備份檔（可以傳到自己的 LINE 存著）。<br>上次備份：" +
+      (cloud ? "<h3>☁ 雲端存檔</h3><p class='muted'>登入帳號：" + esc(me.name) + "（" + esc(me.email) + "）<br>所有老師共用同一份資料，每次操作都會自動存檔。</p>" +
+        '<div class="row"><button class="soft" data-act="signOut">登出</button></div>' : "") +
+      "<h3>💾 備份</h3><p class='muted'>" + (cloud ? "想自己多留一份時，可以存成備份檔。" : "資料只存在這台裝置。換手機、清除瀏覽器資料就會不見，所以請定期存一份備份檔（可以傳到自己的 LINE 存著）。") + "<br>這台裝置上次備份：" +
       (last ? last.getFullYear() + "/" + (last.getMonth() + 1) + "/" + last.getDate() : "還沒備份過") + "</p>" +
       '<div class="row"><button class="primary" data-act="export">存一份備份檔</button></div>' +
       '<div class="row"><button class="soft" data-act="import">從備份檔還原</button></div>' +
@@ -589,6 +758,7 @@
     done();
   }
   function importText(text) {
+    if (cloud && !YogaCloud.status().online) return toast("還原需要網路，請連上網再試。");
     var d;
     try { d = JSON.parse(text); } catch (e) { d = null; }
     var ns = d ? toState(d) : null;
@@ -598,8 +768,9 @@
     var msg = "備份裡有 " + ns.classes.length + " 個班級、" + ns.students.length + " 位學生。";
     if (old) msg += "<br>這是舊版的備份檔，會自動轉成新版：每位學生一張卡，跨班通用。";
     if (old && dupCount) msg += "<br>有 " + dupCount + " 個名字在不同班都出現過，我會先分開保留，確認是同一人後可以再合併。";
-    msg += "<br>還原後，<b>現在這台裝置上的資料會被換掉</b>。";
+    msg += cloud ? "<br>還原後，<b>所有老師看到的雲端資料都會被換成備份檔的內容</b>，備份之後的紀錄會不見。建議先存一份現在的備份檔。" : "<br>還原後，<b>現在這台裝置上的資料會被換掉</b>。";
     ask("要用備份檔還原嗎？", msg, "確定還原", function () {
+      if (cloud) { ns.big = state.big; ns.lastBackup = state.lastBackup; }
       state = ns; filterText = ""; save(); render(); toast("已從備份還原");
     }, true);
   }
@@ -615,7 +786,21 @@
     var act = el.getAttribute("data-act"), id = el.getAttribute("data-id");
     if (act === "maskClose") { if (e.target === el) { closeModal(); detailId = null; } return; }
     var s = id ? findStu(id) : null;
+    if (id && !s && act !== "cls") { closeModal(); detailId = null; render(); return toast("這位學生剛剛被刪除或合併了。"); }
     switch (act) {
+      case "upload": uploadLocal(); break;
+      case "uploadNo": localDone(); render(); break;
+      case "reload": location.reload(); break;
+      case "forgot": {
+        var em = document.getElementById("inEmail"), le = document.getElementById("loginErr");
+        if (!em.value.trim()) { le.textContent = "先在上面填 Email，再按「忘記密碼」。"; em.focus(); return; }
+        YogaCloud.resetPassword(em.value.trim()).then(function () { le.textContent = "重設密碼的信已寄出，請到信箱收信（也看看垃圾信件）。"; },
+          function (x) { le.textContent = loginError(x); }); break;
+      }
+      case "signOut": {
+        var pend = !gate && YogaCloud.status().pending;
+        ask("要登出嗎？", pend ? "<b>還有資料沒上傳，現在登出會不見。</b>請先連上網，等上面顯示「已存到雲端」再登出。" : "雲端的資料都會留著，下次登入就看得到。", "登出", function () { YogaCloud.signOut(); }, pend); break;
+      }
       case "close": closeModal(); detailId = null; break;
       case "noticeOk": notice = ""; render(); break;
       case "dupOk": state.dupSeen = dupNames().join("|"); save(); render(); break;
@@ -623,7 +808,7 @@
       case "addClass": addClassForm(); break;
       case "saveClass": {
         var nm = document.getElementById("inName").value.trim(); if (!nm) return;
-        var k = { id: uid(), name: nm, members: [] }; state.classes.push(k); state.cur = k.id; save(); closeModal(); render(); toast("已新增班級「" + esc(nm) + "」"); break;
+        var k = { id: uid(), ct: Date.now(), name: nm, members: [] }; state.classes.push(k); state.cur = k.id; save(); closeModal(); render(); toast("已新增班級「" + esc(nm) + "」"); break;
       }
       case "addStu": addStuForm(); break;
       case "pickExisting": pickFilter = ""; pickExistingForm(); break;
@@ -639,7 +824,7 @@
       case "saveStu": {
         var nm2 = document.getElementById("inName").value.trim(); if (!nm2) return;
         var n = readN(); if (n === null) return;
-        var paid = selPaid(), c0 = curClass();
+        var paid = selPaid(), c0 = formCls ? classById(formCls) : null;
         var same = state.students.filter(function (x) { return x.name === nm2; });
         var sameOut = c0 ? same.filter(function (x) { return c0.members.indexOf(x.id) < 0; }) : [];
         if (c0 && sameOut.length === 1 && same.length === 1) {
@@ -674,7 +859,7 @@
       case "saveBuy": {
         var n2 = readN(); if (!n2) return;
         var dt = document.getElementById("inDate").value || todayStr(), pd = selPaid();
-        s.buys.push({ id: uid(), date: dt, n: n2, paid: pd, paidDate: pd ? todayStr() : null }); save(); render(); showDetail(id);
+        s.buys.push({ id: uid(), date: dt, n: n2, paid: pd, paidDate: pd ? todayStr() : null, by: me ? me.name : "" }); save(); render(); showDetail(id);
         toast(esc(s.name) + " 加了 " + n2 + " 堂，現在剩 " + left(s) + " 堂"); break;
       }
       case "markPaid": {
@@ -716,7 +901,7 @@
         detailId = id;
         ask("合併 " + (others.length + 1) + " 位「" + esc(s.name) + "」？", "確定是同一個人才合併。合併後只剩一張卡，購買和上課紀錄都會加在一起：<br>" + desc +
           "<br>合併後剩 " + [s].concat(others).reduce(function (a, x) { return a + left(x); }, 0) + " 堂。", "合併成一張卡", function () {
-          mergeInto(s, others); save(); render(); showDetail(id); toast("已合併成一張卡，剩 " + left(s) + " 堂");
+          if (!stillHere(s)) return; mergeInto(s, others); save(); render(); showDetail(id); toast("已合併成一張卡，剩 " + left(s) + " 堂");
         }); break;
       }
       case "delStu": {
@@ -732,13 +917,13 @@
       case "import": document.getElementById("fileIn").click(); break;
       case "font": state.big = el.getAttribute("data-v") === "1"; save(); render(); settings(); break;
       case "renameClass": {
-        var c2 = curClass();
+        var c2 = curClass(); if (!c2) return closeModal();
         openModal('<h2>改班級名稱</h2><input type="text" id="inName" autofocus maxlength="30" value="' + esc(c2.name) + '">' +
-          '<div class="row"><button class="soft" data-act="close">取消</button><button class="primary" data-act="saveClassName">儲存</button></div>'); break;
+          '<div class="row"><button class="soft" data-act="close">取消</button><button class="primary" data-act="saveClassName" data-k="' + esc(c2.id) + '">儲存</button></div>'); break;
       }
-      case "saveClassName": { var v3 = document.getElementById("inName").value.trim(); if (v3) { curClass().name = v3; save(); render(); } closeModal(); break; }
+      case "saveClassName": { var v3 = document.getElementById("inName").value.trim(); var c4 = classById(el.getAttribute("data-k")); if (v3 && c4) { c4.name = v3; save(); render(); } closeModal(); break; }
       case "delClass": {
-        var c3 = curClass();
+        var c3 = curClass(); if (!c3) return closeModal();
         ask("刪除「" + esc(c3.name) + "」？", "只會刪掉這個班的名單。這班 " + c3.members.length + " 位學生的點數卡、剩餘堂數和上課紀錄都會留著，在「全部學生」看得到。", "刪除班級", function () {
           state.classes = state.classes.filter(function (x) { return x.id !== c3.id; }); state.cur = null; save(); render(); toast("已刪除班級");
         }, true); break;
@@ -755,10 +940,11 @@
       var btn = document.querySelector("#modal .primary[data-act^='save']"); if (btn) btn.click();
     }
   });
-  window.addEventListener("storage", function (e) { if (e.key === KEY) { load(); render(); } });
+  window.addEventListener("storage", function (e) { if (!cloud && e.key === KEY) { load(); render(); } });
   document.addEventListener("visibilitychange", function () { if (!document.hidden) render(); });
 
-  load(); render();
+  if (cloud) { loadCloud(); render(); startCloud(); } else { load(); render(); }
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(function () {});
 })();
 </script>
 </body>
